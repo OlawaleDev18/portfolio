@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block nav_links %}
+        <a href="/" class="nav-link">Home</a>
+        <a href="/mycv" class="nav-link">My CV</a>
+        <a href="/contactme" class="nav-link nav-cta">Contact Me</a>
+    {% endblock %}
+
+{% block content %}
+
+<!-- CONTACT HERO HEADER -->
+<div class="contact-hero">
+    <div class="contact-hero-inner">
+        <div class="section-label">// GET IN TOUCH</div>
+        <h1 class="contact-hero-title">Let's Build<br><em>Something.</em></h1>
+        <p class="contact-hero-sub">
+            I'm open to collaborations, website management roles, and backend development projects. Whether you need a Flask API, a full web application, or help managing an existing platform — feel free to reach out.
+        </p>
+    </div>
+</div>
+
+{% include 'partials/contact_strip.html' %}
+
+<!-- CLIENT FORM SECTION -->
+<div class="client-form-section section-pad">
+    <div class="client-form-inner">
+        <div class="section-label">// CLIENT FORM</div>
+        <h2 class="section-heading reveal-up">Tell Me About<br><em>Your Project.</em></h2>
+        <p class="client-form-desc reveal-fade delay-1">
+            Fill out the form below and I'll get back to you as soon as possible. The more detail you give, the better I can help.
+        </p>
+
+        <div class="gform-wrapper reveal-up delay-2">
+            <!-- Replace the src below with your actual Google Form embed link -->
+            <!-- Go to your Google Form → Send → Embed → copy the iframe src -->
+            <iframe
+                src="https://docs.google.com/forms/d/e/1FAIpQLSfFgvmj7vbCwxC81g2FbJ3TGYMg9Ouf4_b3hWy3kBo0i19RMQ/viewform?usp=header"
+                width="100%"
+                height="820"
+                frameborder="0"
+                marginheight="0"
+                marginwidth="0"
+                style="border: none; background: transparent;"
+                id="clientFormFrame">
+                Loading…
+            </iframe>
+            <div class="gform-placeholder" id="gformPlaceholder">
+                <div class="gform-placeholder-inner">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="4" stroke="currentColor" stroke-width="2"/><path d="M14 16h20M14 24h20M14 32h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <p>Google Form will appear here.<br>Replace the <code>src</code> in <code>contact_me.html</code> with your actual Google Form embed link.</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfFgvmj7vbCwxC81g2FbJ3TGYMg9Ouf4_b3hWy3kBo0i19RMQ/viewform?usp=header" target="_blank" class="gform-create-link">Create Google Form →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Hide placeholder once iframe loads with a real form
+const frame = document.getElementById('clientFormFrame');
+const placeholder = document.getElementById('gformPlaceholder');
+if (frame && frame.src.includes('YOUR_FORM_ID')) {
+    frame.style.display = 'none';
+} else if (frame) {
+    frame.addEventListener('load', () => {
+        if (placeholder) placeholder.style.display = 'none';
+    });
+}
+</script>
+
+{% endblock %}

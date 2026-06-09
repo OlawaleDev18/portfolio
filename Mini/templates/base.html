@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FatherFigure — Backend Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="nav-logo">FF<span class="nav-dot">.</span></a>
+    <div class="nav-links">
+        {% block nav_links %}
+        <a href="/mycv" class="nav-link">My CV</a>
+        <a href="#projects" class="nav-link nav-scroll" data-target="projects">My Work</a>
+        <a href="/contactme" class="nav-link nav-cta">Contact Me</a>
+        {% endblock %}
+    </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer class="footer">
+    <div class="footer-inner">
+        <span class="footer-brand">FatherFigure</span>
+        <span class="footer-copy">© 2026 — Built with Flask & obsession</span>
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/fatherfigure18?igsh=MTVtZDkxcWI2ZWg5cA==" class="social-link">Instagram</a>
+            <a href="https://www.linkedin.com/in/tioluwani-hakeem-822b75325?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="social-link">LinkedIn</a>
+        </div>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
+

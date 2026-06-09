@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block nav_links %}
+        <a href="/" class="nav-link">Home</a>
+        <a href="/mycv" class="nav-link">My CV</a>
+        <a href="/mywork" class="nav-link">My Work</a>
+        <a href="/contactme" class="nav-link nav-cta">Contact Me</a>
+    {% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="section-label">// SELECTED WORK</div>
+  <h1 class="page-title">MY<br>WORK.</h1>
+</div>
+
+<div class="work-grid">
+  <div class="projects-grid">
+
+    <div class="project-card reveal-up delay-1">
+      <div class="project-visual coming-soon-visual">
+        <div class="project-overlay"><span class="coming-badge">Coming Soon</span></div>
+        <div class="project-placeholder-art">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M30 5v20M20 15h20M10 50V30l20-15 20 15v20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="38" width="16" height="12" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags">
+          <span class="p-tag">Flask</span>
+          <span class="p-tag">SQLAlchemy</span>
+          <span class="p-tag">Web Mgmt</span>
+        </div>
+        <h3 class="project-title">Church Website</h3>
+        <p class="project-desc">A full church information and management platform built with Flask. Handles events, announcements, and congregation resources.</p>
+        <span class="project-status">● In Progress</span>
+      </div>
+    </div>
+
+    <div class="project-card ghost reveal-up delay-2">
+      <div class="project-visual ghost-visual"><div class="ghost-plus">+</div></div>
+      <div class="project-info">
+        <h3 class="project-title muted">Next Project</h3>
+        <p class="project-desc muted">Something is being built in the dark. Stay tuned.</p>
+      </div>
+    </div>
+
+    <div class="project-card ghost reveal-up delay-3">
+      <div class="project-visual ghost-visual"><div class="ghost-plus">+</div></div>
+      <div class="project-info">
+        <h3 class="project-title muted">More Coming</h3>
+        <p class="project-desc muted">Building daily. This slot won't be empty for long.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
